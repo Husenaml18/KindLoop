@@ -5,7 +5,7 @@ import { SiteHeader } from "@/app/SiteHeader";
 import { SiteFooter } from "@/app/SiteFooter";
 import { AccountMenu, isSignedIn } from "@/app/AccountMenu";
 import { PageContainer } from "@/app/PageContainer";
-import { TEMPLATE_CATALOG } from "@/lib/templateCatalog";
+import { TEMPLATE_CATALOG, featuredFirst } from "@/lib/templateCatalog";
 import { hasDemoContent } from "@/lib/templates/demos";
 import { templateImage } from "@/lib/templateImages";
 import { DemoRoom, type DemoStop } from "./DemoRoom";
@@ -32,8 +32,8 @@ export const metadata: Metadata = {
 export default async function DemoIndexPage() {
   const signedIn = await isSignedIn();
 
-  const live = TEMPLATE_CATALOG.filter(
-    (t) => t.status === "available" && hasDemoContent(t.id)
+  const live = featuredFirst(
+    TEMPLATE_CATALOG.filter((t) => t.status === "available" && hasDemoContent(t.id))
   );
 
   const stops: DemoStop[] = live.map((t) => ({
@@ -70,7 +70,7 @@ export default async function DemoIndexPage() {
         </PageContainer>
       </main>
 
-      <SiteFooter waitlist={false} />
+      <SiteFooter />
     </div>
   );
 }

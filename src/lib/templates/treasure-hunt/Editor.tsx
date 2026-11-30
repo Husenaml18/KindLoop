@@ -32,6 +32,7 @@ import {
   PIN_LABELS,
 } from "./theme";
 import { TreasureHuntView } from "./View";
+import { LinkHint } from "@/lib/templates/shared/LinkHint";
 
 /* The workbench is the cartographer's desk: dark green leather, brass, lamplight. */
 const DESK_TOP = "#2a3a2c";
@@ -647,6 +648,7 @@ export function TreasureHuntEditor({
                   <label className="block">
                     <span className="mb-1.5 block" style={label}>Link to it</span>
                     <input type="url" value={current.reward.linkUrl} onChange={(e) => patchReward(current.id, { linkUrl: e.target.value })} placeholder="https://open.spotify.com/…" className={field} style={fieldStyle} />
+                    <LinkHint value={current.reward.linkUrl} />
                   </label>
                 )}
 
@@ -730,6 +732,7 @@ export function TreasureHuntEditor({
                     anything you&apos;ve already made. The journey becomes the way in.
                   </p>
                   <input type="url" value={value.treasureLinkUrl} onChange={(e) => patch({ treasureLinkUrl: e.target.value })} placeholder="https://…/g/your-gift" className={field} style={fieldStyle} />
+                  <LinkHint value={value.treasureLinkUrl} />
                   <input
                     type="text"
                     value={value.treasureLinkLabel}

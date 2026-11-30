@@ -6,6 +6,7 @@ import { ScratchFoil } from "@/lib/engines/gift/ScratchFoil";
 import { Handwritten, countWords, useWriteCursor, type InkStyle } from "../love-letter/ink";
 import { GIFT_LABELS, type CountdownDay, type IllustrationId } from "./schema";
 import { BODY_FONT, HAND_FONT, MONO_FONT, NUMERAL_FONT, type Skin } from "./theme";
+import { safeHref } from "@/lib/safeLink";
 
 /* ------------------------------------------------------------------ */
 /* Small line illustrations — drawn, so no assets are needed           */
@@ -215,9 +216,9 @@ export function Surprise({ day, skin, dayNumber }: { day: CountdownDay; skin: Sk
             <div style={{ fontFamily: NUMERAL_FONT, fontSize: 21, color: skin.ink }}>{day.text || "A song for today"}</div>
             {day.songArtist && <div style={{ fontFamily: MONO_FONT, fontSize: 10.5, letterSpacing: ".16em", textTransform: "uppercase", color: skin.inkSoft, marginTop: 6 }}>{day.songArtist}</div>}
           </div>
-          {day.songUrl && (
+          {safeHref(day.songUrl) && (
             <a
-              href={day.songUrl}
+              href={safeHref(day.songUrl)!}
               target="_blank"
               rel="noopener noreferrer"
               className="rounded-full px-5 py-2.5 no-underline"

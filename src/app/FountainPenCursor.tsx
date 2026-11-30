@@ -25,7 +25,11 @@ import { useEffect, useRef, useState } from "react";
  * nib recognisable at 40px: the slit, the breather hole, the shoulders, and a
  * brass band on the barrel.
  *
- * These pages set `cursor: none`, so this *is* the pointer. `FOLLOW` is therefore
+ * Mounted once, in the root layout, so every page — marketing, editor, the gifts
+ * themselves — has the same pointer. While it is active it puts `kl-pen` on
+ * <html>, and globals.css hides the system cursor under that class. Where it
+ * bows out (touch, reduced motion) the class is never added, so nobody is ever
+ * left without a pointer. This *is* the pointer. `FOLLOW` is therefore
  * a usability number, not a stylistic one — too low and the tip sits behind where
  * somebody is actually clicking.
  */
@@ -57,6 +61,9 @@ export function FountainPenCursor() {
     const pen = penRef.current;
     if (!wrap || !pen) return;
 
+    const root = document.documentElement;
+    root.classList.add("kl-pen");
+
     let px = window.innerWidth / 2;
     let py = window.innerHeight / 2;
     let x = px;
@@ -84,7 +91,9 @@ export function FountainPenCursor() {
        attribute, so it works on any prose without manual tagging. */
     const onOver = (e: PointerEvent) => {
       const target = e.target as HTMLElement | null;
-      setIsWriting(Boolean(target?.closest("h1, h2, h3, p, blockquote")));
+      setIsWriting(
+        Boolean(target?.closest("h1, h2, h3, p, blockquote, input, textarea, [contenteditable='true']"))
+      );
     };
     window.addEventListener("pointerover", onOver, { passive: true });
 
@@ -136,6 +145,7 @@ export function FountainPenCursor() {
     raf = requestAnimationFrame(tick);
 
     return () => {
+      root.classList.remove("kl-pen");
       cancelAnimationFrame(raf);
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerover", onOver);
@@ -192,7 +202,15 @@ export function FountainPenCursor() {
           width={54}
           height={54}
           viewBox="-8 -46 54 54"
-          style={{ display: "block", marginLeft: -8, marginTop: -46, overflow: "visible" }}
+          style={{
+            display: "block",
+            marginLeft: -8,
+            marginTop: -46,
+            overflow: "visible",
+            /* A pale halo so the dark barrel still reads on the darker gifts
+               (Memoryverse's projector room, the treasure map at night). */
+            filter: "drop-shadow(0 0 1.2px rgba(255,250,236,.85)) drop-shadow(0 1px 2px rgba(20,16,10,.25))",
+          }}
         >
           <defs>
             <linearGradient id="kl-nib" x1="0" y1="1" x2="1" y2="0">

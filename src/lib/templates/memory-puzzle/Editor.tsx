@@ -25,6 +25,7 @@ import {
 } from "./theme";
 import { SquareCropper } from "@/app/SquareCropper";
 import { MemoryPuzzleView } from "./View";
+import { LinkHint } from "@/lib/templates/shared/LinkHint";
 
 /* The workbench is the table the puzzle is made on: warm wood and daylight, so
    the creator is already in the room the recipient will be in. */
@@ -494,6 +495,7 @@ export function MemoryPuzzleEditor({
                       <label className="block">
                         <span className="mb-1.5 block" style={label}>Link to it</span>
                         <input type="url" value={current.reward.linkUrl} onChange={(e) => patchReward(current.at, { linkUrl: e.target.value })} placeholder="https://open.spotify.com/…" className={field} style={fieldStyle} />
+                        <LinkHint value={current.reward.linkUrl} />
                       </label>
                     )}
 

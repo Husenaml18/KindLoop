@@ -15,6 +15,8 @@ import personalizedSong from "@/images/personalized-song.png";
 import surpriseRevealBox from "@/images/surprise-reveal.png";
 import treasureHunt from "@/images/treasure-hunt.png";
 import winYouBack from "@/images/win-you-back.png";
+import littlePhotobooth from "@/images/little-photobooth.png";
+import littleThingsBouquet from "@/images/little-things-bouquet.png";
 
 /**
  * The artwork for each experience.
@@ -48,6 +50,8 @@ export const TEMPLATE_IMAGES: Record<string, StaticImageData> = {
   "surprise-reveal-box": surpriseRevealBox,
   "treasure-hunt": treasureHunt,
   "win-you-back": winYouBack,
+  "little-photobooth": littlePhotobooth,
+  "little-things-bouquet": littleThingsBouquet,
 };
 
 export function templateImage(id: string): StaticImageData | undefined {

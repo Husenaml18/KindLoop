@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import { TEMPLATE_CATALOG } from "@/lib/templateCatalog";
+import { TEMPLATE_CATALOG, featuredFirst } from "@/lib/templateCatalog";
 import { cssStyle } from "@/lib/uiStyle";
 import { ChipTable } from "./ChipTable";
 
@@ -30,7 +30,7 @@ const label =
 
 export function AboutSection({ heading = true }: { heading?: boolean } = {}) {
   const reduced = useReducedMotion();
-  const live = TEMPLATE_CATALOG.filter((t) => t.status === "available");
+  const live = featuredFirst(TEMPLATE_CATALOG.filter((t) => t.status === "available"));
 
   return (
     <section id="about" style={cssStyle("position:relative;padding:96px 28px")}>

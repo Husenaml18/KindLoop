@@ -5,6 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Cake, Confetti, Cutout, Decor, Flash, LabelTag, Page, Pattern, Pin, Snapshot, Tape, TornStrip } from "./parts";
 import { BLOW_MS, CARD_THEMES } from "./theme";
 import type { BirthdayCardContent } from "./schema";
+import { safeHref } from "@/lib/safeLink";
 
 /**
  * Interactive Birthday Card.
@@ -909,9 +910,11 @@ function FinalPage({
         </p>
       )}
 
-      {content.ctaLabel && content.ctaHref && (
+      {content.ctaLabel && safeHref(content.ctaHref) && (
         <a
-          href={content.ctaHref}
+          href={safeHref(content.ctaHref)!}
+          target="_blank"
+          rel="noopener noreferrer"
           className="mt-9 inline-block"
           style={{
             padding: "13px 28px",

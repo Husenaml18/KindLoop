@@ -529,12 +529,12 @@ export const SHELF_KEEPSAKES: {
   href: string;
   render: () => ReactNode;
 }[] = [
-  { id: "s-polaroid", label: "A faded Polaroid", note: "Digital Scrapbook", href: "/demo/digital-scrapbook", render: () => <Polaroid /> },
-  { id: "s-letter", label: "An unopened letter", note: "Love Letter", href: "/demo/love-letter", render: () => <SmallEnvelope /> },
-  { id: "s-puzzle", label: "One missing piece", note: "Memory Puzzle", href: "/demo/memory-puzzle", render: () => <PuzzlePiece /> },
-  { id: "s-rose", label: "A digital rose", note: "Mother's Day Letter", href: "/demo/mothers-day-letter", render: () => <DigitalRose /> },
-  { id: "s-vinyl", label: "A vinyl record", note: "Memoryverse", href: "/demo/memoryverse", render: () => <VinylRecord /> },
-  { id: "s-gift", label: "A tiny gift box", note: "Surprise Reveal Box", href: "/demo/surprise-reveal-box", render: () => <GiftBox /> },
-  { id: "s-ticket", label: "A boarding pass", note: "Treasure Hunt", href: "/demo/treasure-hunt", render: () => <TravelTicket /> },
-  { id: "s-flower", label: "A pressed flower", note: "Open When", href: "/demo/open-when", render: () => <PressedFlower /> },
+  { id: "s-polaroid", label: "A faded Polaroid", note: "Scrapbook Era", href: "/demo/digital-scrapbook", render: () => <Polaroid /> },
+  { id: "s-letter", label: "An unopened letter", note: "Love Letter, No Cap", href: "/demo/love-letter", render: () => <SmallEnvelope /> },
+  { id: "s-puzzle", label: "One missing piece", note: "Core Memory Puzzle", href: "/demo/memory-puzzle", render: () => <PuzzlePiece /> },
+  { id: "s-rose", label: "A digital rose", note: "Mom, You Ate", href: "/demo/mothers-day-letter", render: () => <DigitalRose /> },
+  { id: "s-vinyl", label: "A vinyl record", note: "Main Character Slideshow", href: "/demo/memoryverse", render: () => <VinylRecord /> },
+  { id: "s-gift", label: "A tiny gift box", note: "The Unboxing Moment", href: "/demo/surprise-reveal-box", render: () => <GiftBox /> },
+  { id: "s-ticket", label: "A boarding pass", note: "Side Quest", href: "/demo/treasure-hunt", render: () => <TravelTicket /> },
+  { id: "s-flower", label: "A pressed flower", note: "Open When You're In Your Feels", href: "/demo/open-when", render: () => <PressedFlower /> },
 ];

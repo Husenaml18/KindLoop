@@ -21,6 +21,7 @@ import {
   MONO_FONT,
   type Ambience,
 } from "./theme";
+import { safeHref } from "@/lib/safeLink";
 
 /**
  * Treasure Hunt — the recipient's experience.
@@ -388,10 +389,10 @@ export function TreasureHuntView({
                         <MemoryBlockView block={content.treasure} skin={blockSkin} writeOn showLabel />
 
                         {/* the chest as a doorway to another gift */}
-                        {content.treasureLinkUrl && (
+                        {safeHref(content.treasureLinkUrl) && (
                           <div className="mt-9 text-center">
                             <a
-                              href={content.treasureLinkUrl}
+                              href={safeHref(content.treasureLinkUrl)!}
                               target="_blank"
                               rel="noopener noreferrer"
                               className="rounded-full px-7 py-3.5 no-underline"

@@ -18,6 +18,7 @@ import {
 import { DOOR_STYLE_IDS, DOOR_STYLE_LABELS, SKINS, SKIN_IDS } from "./theme";
 import { useToday } from "@/lib/engines/unlock/clock";
 import { CountdownGiftView } from "./View";
+import { LinkHint } from "@/lib/templates/shared/LinkHint";
 
 /* The workbench for this template is the calendar's own night: ink-blue card
    stock and gold leaf, not the wooden bench of the keepsake box. */
@@ -466,6 +467,7 @@ export function CountdownGiftEditor({
                     <label className="block">
                       <span className="mb-1.5 block" style={label}>Link to it</span>
                       <input type="url" value={current.songUrl} onChange={(e) => patchDay(current.id, { songUrl: e.target.value })} placeholder="https://open.spotify.com/…" className={field} style={fieldStyle} />
+                      <LinkHint value={current.songUrl} />
                     </label>
                   </>
                 )}

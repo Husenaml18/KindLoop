@@ -5,29 +5,11 @@ import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { DustMotes, Sunbeam, Fireflies, Grain } from "@/lib/engines/scene/ambient";
 import { useAmbientSound } from "@/lib/engines/sound";
-import { FountainPenCursor } from "./FountainPenCursor";
 import { SiteHeader } from "./SiteHeader";
 import { SHELF_KEEPSAKES, Polaroid, WaxSeal, TinyStar } from "./MemoryObjects";
 import { fraunces, spaceGrotesk, ibmPlexMono, gochiHand } from "./fonts";
 import theme from "./theme.module.css";
 import styles from "./notfound.module.css";
-
-/**
- * The page for a memory that wandered off.
- *
- * Nothing here says "error", because nothing here is one from where the visitor is
- * standing: they followed a link to something they expected to find, and it isn't
- * there. The honest reading of that is loss, not failure, so the page is built as a
- * desk at the end of an afternoon, with the envelope open and empty.
- *
- * The whole page is one object: the 0 in "404" *is* the envelope, and opening it is
- * the only thing to do here. An envelope in the numeral and a second one below it
- * was the same idea told twice, and the second telling made the first decorative.
- *
- * The one hard rule: it must be quicker to leave here than to arrive. Three ways
- * out sit above the fold, and the shelf below is eight more — every one an
- * experience that exists and opens immediately.
- */
 
 /* Fairy lights strung across the scene, below the header rather than through it.
    Fixed positions: the string should hang the same way on every visit. */
@@ -48,7 +30,6 @@ export function NotFoundScene({ signedIn, account }: { signedIn: boolean; accoun
     <div
       className={`${theme.themeRoot} ${styles.scene} ${fraunces.variable} ${spaceGrotesk.variable} ${ibmPlexMono.variable} ${gochiHand.variable}`}
     >
-      <FountainPenCursor />
 
       {/* ---------- the room ---------- */}
       <div aria-hidden className={styles.air}>

@@ -12,13 +12,7 @@ import { AccountMenu, isSignedIn } from "@/app/AccountMenu";
  * the headers did before there was a `SiteHeader`. The ground, the fonts, the
  * header and the footer are decided once, here.
  */
-export async function PageShell({
-  children,
-  waitlist = true,
-}: {
-  children: ReactNode;
-  waitlist?: boolean;
-}) {
+export async function PageShell({ children }: { children: ReactNode }) {
   const signedIn = await isSignedIn();
 
   return (
@@ -40,7 +34,7 @@ export async function PageShell({
     >
       <SiteHeader account={<AccountMenu />} signedIn={signedIn} />
       <main className="flex-1">{children}</main>
-      <SiteFooter waitlist={waitlist} />
+      <SiteFooter />
     </div>
   );
 }

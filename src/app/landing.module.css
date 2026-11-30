@@ -1,23 +1,9 @@
 /*
- * The landing page's own decoration: the cursor opt-out, the drifting keepsakes,
+ * The landing page's own decoration: the drifting keepsakes,
  * the coffee rings, the stamp buttons.
  *
  * The palette lives in `theme.module.css` — see the note there.
  */
-/*
- * Hiding the system cursor is opt-in, and deliberately *not* part of `.themeRoot`.
- *
- * It used to be welded to the theme, which meant every screen that wanted the
- * coffee-paper palette also lost its pointer — the templates gallery and the
- * create screen both ended up with no cursor at all, since neither of them draws
- * the fountain pen. Only a page that renders `<FountainPenCursor />` should add
- * this class; an editor in particular needs the real pointer and text caret.
- */
-.penCursor,
-.penCursor * {
-  cursor: none;
-}
-
 @keyframes driftA {
   0%, 100% { transform: translate3d(0, 0, 0) rotate(var(--r, 0deg)); }
   50% { transform: translate3d(0, -13px, 0) rotate(var(--r, 0deg)); }

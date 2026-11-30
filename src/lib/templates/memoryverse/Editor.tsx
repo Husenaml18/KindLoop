@@ -16,6 +16,7 @@ import {
 } from "./schema";
 import { MV, MV_DISPLAY, MV_SLATE } from "./theme";
 import { MemoryverseView } from "./View";
+import { LinkHint } from "@/lib/templates/shared/LinkHint";
 
 const display: CSSProperties = { fontFamily: MV_DISPLAY };
 const slate: CSSProperties = { fontFamily: MV_SLATE };
@@ -54,11 +55,14 @@ function Text({
   value,
   onChange,
   placeholder,
+  max,
 }: {
   label: string;
   value: string;
   onChange: (v: string) => void;
   placeholder?: string;
+  /** The schema's cap for this field — past it, saving would be refused. */
+  max?: number;
 }) {
   return (
     <label className="block">
@@ -67,6 +71,7 @@ function Text({
         type="text"
         value={value}
         placeholder={placeholder}
+        maxLength={max}
         onChange={(e) => onChange(e.target.value)}
         className={fieldBase}
         style={fieldStyle}
@@ -80,12 +85,15 @@ function Area({
   value,
   onChange,
   placeholder,
+  max,
   rows = 4,
 }: {
   label: string;
   value: string;
   onChange: (v: string) => void;
   placeholder?: string;
+  /** The schema's cap for this field — past it, saving would be refused. */
+  max?: number;
   rows?: number;
 }) {
   return (
@@ -95,6 +103,7 @@ function Area({
         value={value}
         rows={rows}
         placeholder={placeholder}
+        maxLength={max}
         onChange={(e) => onChange(e.target.value)}
         className={`${fieldBase} resize-y leading-[1.6]`}
         style={fieldStyle}
@@ -317,16 +326,18 @@ export function MemoryverseEditor({
         {/* ---- story-level settings ---- */}
         {tab === "story" && (
           <div className="flex flex-col gap-4">
-            <Text label="Title" value={value.title} onChange={(v) => patch({ title: v })} placeholder="Our Story" />
+            <Text label="Title" value={value.title} max={160} onChange={(v) => patch({ title: v })} placeholder="Our Story" />
             <Text
               label="Subtitle"
               value={value.subtitle}
+              max={200}
               onChange={(v) => patch({ subtitle: v })}
               placeholder="Built with love by Sarah"
             />
             <Text
               label="Date line"
               value={value.createdOn}
+              max={80}
               onChange={(v) => patch({ createdOn: v })}
               placeholder="Created on August 4, 2026"
             />
@@ -350,27 +361,32 @@ export function MemoryverseEditor({
             <Text
               label="Closing line"
               value={value.closingTitle}
+              max={200}
               onChange={(v) => patch({ closingTitle: v })}
               placeholder="The story doesn't end here."
             />
             <Text
               label="Closing follow-up"
               value={value.closingSubtitle}
+              max={200}
               onChange={(v) => patch({ closingSubtitle: v })}
               placeholder="There are still memories waiting to happen."
             />
             <Text
               label="Closing button"
               value={value.closingCta}
+              max={60}
               onChange={(v) => patch({ closingCta: v })}
               placeholder="Leave a message"
             />
             <Text
               label="Button link"
               value={value.closingHref}
+              max={600}
               onChange={(v) => patch({ closingHref: v })}
               placeholder="mailto:you@example.com"
             />
+            <LinkHint value={value.closingHref} />
           </div>
         )}
 
@@ -467,14 +483,15 @@ export function MemoryverseEditor({
                   />
 
                   {current.kind !== "quote" && (
-                    <Text label="Title" value={current.title} onChange={(v) => patchChapter(selected, { title: v })} />
+                    <Text label="Title" value={current.title} max={160} onChange={(v) => patchChapter(selected, { title: v })} />
                   )}
 
                   <div className="grid grid-cols-2 gap-3">
-                    <Text label="Date" value={current.date} onChange={(v) => patchChapter(selected, { date: v })} placeholder="January 2024" />
+                    <Text label="Date" value={current.date} max={80} onChange={(v) => patchChapter(selected, { date: v })} placeholder="January 2024" />
                     <Text
                       label="Location"
                       value={current.location}
+                      max={120}
                       onChange={(v) => patchChapter(selected, { location: v })}
                       placeholder="Ahmedabad"
                     />
@@ -483,12 +500,14 @@ export function MemoryverseEditor({
                     <Text
                       label="Emotion tag"
                       value={current.emotion}
+                      max={40}
                       onChange={(v) => patchChapter(selected, { emotion: v })}
                       placeholder="nervous, happy…"
                     />
                     <Text
                       label="Reaction emoji"
                       value={current.reaction}
+                      max={8}
                       onChange={(v) => patchChapter(selected, { reaction: v })}
                       placeholder="❤️"
                     />
@@ -525,6 +544,7 @@ export function MemoryverseEditor({
                       <Text
                         label="…or paste a direct video link"
                         value={current.videoUrl}
+                        max={600}
                         onChange={(v) => patchChapter(selected, { videoUrl: v })}
                         placeholder="https://…/clip.mp4"
                       />
@@ -545,12 +565,14 @@ export function MemoryverseEditor({
                       <Text
                         label="…or paste a direct audio link"
                         value={current.audioUrl}
+                        max={600}
                         onChange={(v) => patchChapter(selected, { audioUrl: v })}
                         placeholder="https://…/voice.mp3 — must end in a file, not a share page"
                       />
                       <Text
                         label="Audio caption"
                         value={current.audioLabel}
+                        max={120}
                         onChange={(v) => patchChapter(selected, { audioLabel: v })}
                         placeholder="Recorded on the drive home"
                       />
@@ -562,11 +584,13 @@ export function MemoryverseEditor({
                         label="Quote"
                         rows={3}
                         value={current.quote}
+                        max={400}
                         onChange={(v) => patchChapter(selected, { quote: v })}
                       />
                       <Text
                         label="Attribution"
                         value={current.attribution}
+                        max={120}
                         onChange={(v) => patchChapter(selected, { attribution: v })}
                       />
                     </>
@@ -577,11 +601,13 @@ export function MemoryverseEditor({
                         label="Letter"
                         rows={7}
                         value={current.letterBody}
+                        max={4000}
                         onChange={(v) => patchChapter(selected, { letterBody: v })}
                       />
                       <Text
                         label="Signed"
                         value={current.signature}
+                        max={120}
                         onChange={(v) => patchChapter(selected, { signature: v })}
                         placeholder="— always, S"
                       />
@@ -654,12 +680,14 @@ export function MemoryverseEditor({
                       <Text
                         label="From"
                         value={current.travelFrom}
+                        max={160}
                         onChange={(v) => patchChapter(selected, { travelFrom: v })}
                         placeholder="Home"
                       />
                       <Text
                         label="To"
                         value={current.place}
+                        max={160}
                         onChange={(v) => patchChapter(selected, { place: v })}
                         placeholder="Lisbon"
                       />
@@ -683,6 +711,7 @@ export function MemoryverseEditor({
                       label={current.kind === "letter" ? "Extra note" : "The story"
                       }
                       value={current.description}
+                      max={2000}
                       onChange={(v) => patchChapter(selected, { description: v })}
                       placeholder="I still remember pretending I wasn't nervous."
                     />

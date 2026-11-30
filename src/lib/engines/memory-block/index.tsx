@@ -12,6 +12,7 @@ import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Handwritten, countWords, useWriteCursor, type InkStyle } from "../paper/ink";
 import { BLOCK_LABELS, type BlockSkin, type MemoryBlock } from "./schema";
+import { safeHref } from "@/lib/safeLink";
 
 /* ------------------------------------------------------------------ */
 
@@ -284,9 +285,9 @@ export function MemoryBlockView({
               </div>
             )}
           </div>
-          {block.linkUrl && (
+          {safeHref(block.linkUrl) && (
             <a
-              href={block.linkUrl}
+              href={safeHref(block.linkUrl)!}
               target="_blank"
               rel="noopener noreferrer"
               className="rounded-full px-5 py-2.5 no-underline"

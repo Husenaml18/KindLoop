@@ -94,12 +94,27 @@ model Gift {
   ownerId String
   owner   User   @relation(fields: [ownerId], references: [id], onDelete: Cascade)
 
-  orders Order[]
+  orders  Order[]
+  aliases GiftSlugAlias[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
   @@index([ownerId])
+}
+
+/// A link a gift used to have, kept so it still works after the sender renames it.
+/// Every old link redirects to the gift's current one, and stays reserved for
+/// that gift — once a link has been sent around, nobody else can claim it and
+/// have it open their gift instead. Deleting the gift takes its old links with it.
+model GiftSlugAlias {
+  slug   String @id
+  giftId String
+  gift   Gift   @relation(fields: [giftId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+
+  @@index([giftId])
 }
 
 model Order {

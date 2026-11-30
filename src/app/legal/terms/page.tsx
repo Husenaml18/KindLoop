@@ -85,20 +85,11 @@ export default function TermsPage() {
 
       <Section n="05" title="Money">
         <P>
-          Most experiences are free, with no limit on how many you make. Some are a
-          one-off charge for that gift — not a subscription. Nothing renews, and
-          nothing you have already paid for stops working because you did not pay
-          again.
+          Every experience is currently free, with no limit on how many you make.
+          If we ever introduce paid experiences, prices will be shown before you pay,
+          it will be a one-off charge for that gift rather than a subscription, and
+          nothing you have already made will stop working.
         </P>
-        <P>
-          Payments are handled by Stripe. We never see or store your card details.
-          Prices are shown before you pay, and you can build a paid experience in full
-          and see exactly how it looks before unlocking it.
-        </P>
-        <Plainly>
-          If a paid gift does not work as described, write to us and we will refund
-          it. We would rather do that than argue about it.
-        </Plainly>
       </Section>
 
       <Section n="06" title="Deleting things">

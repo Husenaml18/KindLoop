@@ -59,9 +59,8 @@ export const FAQS: Faq[] = [
     q: "What does it cost?",
     a: (
       <>
-        Most experiences are free, with no limit on how many you make. A few of the
-        larger ones are five dollars once — for that gift, not a subscription. You
-        will never be charged again for something you have already made.
+        Nothing. Every experience is free, with no limit on how many you make and
+        no card needed to start.
       </>
     ),
   },
@@ -145,28 +144,6 @@ export const FAQS: Faq[] = [
         No. There is no interface anywhere in the product for reading somebody
         else&apos;s gift — not for staff, not for anyone. That&apos;s a design
         decision, not a policy we ask you to take on trust.
-      </>
-    ),
-  },
-  {
-    group: "Money",
-    q: "Is it a subscription?",
-    a: (
-      <>
-        No. The paid experiences are a one-off charge for that gift. Nothing renews,
-        and nothing you&apos;ve already made can stop working because you didn&apos;t
-        pay again.
-      </>
-    ),
-  },
-  {
-    group: "Money",
-    q: "What happens if I don't pay for a paid one?",
-    a: (
-      <>
-        You can build the whole thing and see exactly how it looks first. It simply
-        won&apos;t open for the person you send it to until it&apos;s unlocked, so you
-        never pay for something before knowing whether it&apos;s any good.
       </>
     ),
   },

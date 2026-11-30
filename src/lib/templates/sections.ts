@@ -62,6 +62,20 @@ import { redFlagsContentSchema, emptyRedFlagsContent } from "./red-flags/schema"
 import { RedFlagsEditor } from "./red-flags/Editor";
 import { RedFlagsView } from "./red-flags/View";
 
+import {
+  littlePhotoboothContentSchema,
+  emptyLittlePhotoboothContent,
+} from "./little-photobooth/schema";
+import { LittlePhotoboothEditor } from "./little-photobooth/Editor";
+import { LittlePhotoboothView } from "./little-photobooth/View";
+
+import {
+  littleThingsBouquetContentSchema,
+  emptyLittleThingsBouquetContent,
+} from "./little-things-bouquet/schema";
+import { LittleThingsBouquetEditor } from "./little-things-bouquet/Editor";
+import { LittleThingsBouquetView } from "./little-things-bouquet/View";
+
 import { birthdayCardContentSchema, emptyBirthdayCardContent } from "./birthday-card/schema";
 import { BirthdayCardEditor } from "./birthday-card/Editor";
 import { BirthdayCardView } from "./birthday-card/View";
@@ -96,7 +110,7 @@ export interface TemplateDefinition<TContent = unknown> {
 export const SECTION_REGISTRY = {
   memoryverse: {
     id: "memoryverse",
-    displayName: "Memoryverse",
+    displayName: "Main Character Slideshow",
     description:
       "A darkened room and a slide projector. One memory fills the wall at a time, and you talk them through it.",
     isPaid: false,
@@ -109,11 +123,10 @@ export const SECTION_REGISTRY = {
   },
   "digital-scrapbook": {
     id: "digital-scrapbook",
-    displayName: "Digital Scrapbook",
+    displayName: "Scrapbook Era",
     description:
       "A handmade book on a sunlit desk. Pages turn with weight, and things are tucked into the pockets.",
-    isPaid: true,
-    priceCents: 500,
+    isPaid: false,
     contentSchema: digitalScrapbookContentSchema,
     emptyContent: emptyDigitalScrapbookContent,
     Editor: DigitalScrapbookEditor,
@@ -123,7 +136,7 @@ export const SECTION_REGISTRY = {
   },
   "love-letter": {
     id: "love-letter",
-    displayName: "Love Letter",
+    displayName: "Love Letter, No Cap",
     description:
       "One sheet of stationery, sealed with wax. The ink writes itself on, one word at a time.",
     isPaid: false,
@@ -136,7 +149,7 @@ export const SECTION_REGISTRY = {
   },
   "open-when": {
     id: "open-when",
-    displayName: "Open When",
+    displayName: "Open When You're In Your Feels",
     description:
       "A wooden keepsake box of sealed letters. Some open now; others refuse until the day, mood or place is right.",
     isPaid: false,
@@ -149,7 +162,7 @@ export const SECTION_REGISTRY = {
   },
   "countdown-gift": {
     id: "countdown-gift",
-    displayName: "Countdown Gift",
+    displayName: "Countdown Szn",
     description:
       "An advent calendar in gold leaf. One door a day, in order, and tomorrow's genuinely will not open early.",
     isPaid: false,
@@ -162,11 +175,10 @@ export const SECTION_REGISTRY = {
   },
   "memory-puzzle": {
     id: "memory-puzzle",
-    displayName: "Memory Puzzle",
+    displayName: "Core Memory Puzzle",
     description:
       "A wooden puzzle tipped onto a sunlit table. The photograph only appears once they've earned it — and something unlocks along the way.",
-    isPaid: true,
-    priceCents: 500,
+    isPaid: false,
     contentSchema: memoryPuzzleContentSchema,
     emptyContent: emptyMemoryPuzzleContent,
     Editor: MemoryPuzzleEditor,
@@ -176,11 +188,10 @@ export const SECTION_REGISTRY = {
   },
   "surprise-reveal-box": {
     id: "surprise-reveal-box",
-    displayName: "Surprise Reveal Box",
+    displayName: "The Unboxing Moment",
     description:
       "A box inside a box inside a box. Ribbon, paper, and something small in the way of each lid — then confetti, because here it's earned.",
-    isPaid: true,
-    priceCents: 500,
+    isPaid: false,
     contentSchema: surpriseBoxContentSchema,
     emptyContent: emptySurpriseBoxContent,
     Editor: SurpriseBoxEditor,
@@ -190,11 +201,10 @@ export const SECTION_REGISTRY = {
   },
   "treasure-hunt": {
     id: "treasure-hunt",
-    displayName: "Treasure Hunt",
+    displayName: "Side Quest",
     description:
       "A map that unrolls under a lantern and draws its own route. Every stop asks something small and gives back a memory; the last one opens the chest.",
-    isPaid: true,
-    priceCents: 500,
+    isPaid: false,
     contentSchema: treasureHuntContentSchema,
     emptyContent: emptyTreasureHuntContent,
     Editor: TreasureHuntEditor,
@@ -204,7 +214,7 @@ export const SECTION_REGISTRY = {
   },
   "mothers-day-letter": {
     id: "mothers-day-letter",
-    displayName: "Mother's Day Letter",
+    displayName: "Mom, You Ate",
     description:
       "Good stationery on a kitchen table in the morning. The ink arrives a word at a time, and watercolour flowers grow round the page as she reads.",
     isPaid: false,
@@ -217,7 +227,7 @@ export const SECTION_REGISTRY = {
   },
   "win-you-back": {
     id: "win-you-back",
-    displayName: "Operation: Win You Back",
+    displayName: "My Bad, Fr",
     description:
       "Six chapters of owning it — the trip-up, the replay, the things you should have done, and a plain letter at the end. Funny first, honest throughout, and it never asks to be forgiven.",
     isPaid: false,
@@ -230,7 +240,7 @@ export const SECTION_REGISTRY = {
   },
   "birthday-card": {
     id: "birthday-card",
-    displayName: "Interactive Birthday Card",
+    displayName: "Birthday Card That Slaps",
     description:
       "A handmade card that actually opens. Inside: an envelope with a letter tucked in it, and a cake you blow the candles out on by holding your breath against the screen.",
     isPaid: false,
@@ -241,9 +251,35 @@ export const SECTION_REGISTRY = {
     fullWidthEditor: true,
     hasDemo: true,
   },
+  "little-photobooth": {
+    id: "little-photobooth",
+    displayName: "Photo Dump Booth",
+    description:
+      "A vintage booth built for one person. They step inside, the camera counts down, and four or five of your photographs develop one at a time — then the finished strip is theirs to keep.",
+    isPaid: false,
+    contentSchema: littlePhotoboothContentSchema,
+    emptyContent: emptyLittlePhotoboothContent,
+    Editor: LittlePhotoboothEditor,
+    View: LittlePhotoboothView,
+    fullWidthEditor: true,
+    hasDemo: true,
+  },
+  "little-things-bouquet": {
+    id: "little-things-bouquet",
+    displayName: "Lowkey Obsessed Bouquet",
+    description:
+      "Not just flowers — a bouquet of everything that reminds you of them. Flowers, tiny keepsakes and sweet little things, each with a note tucked inside, wrapped and tied for them to open.",
+    isPaid: false,
+    contentSchema: littleThingsBouquetContentSchema,
+    emptyContent: emptyLittleThingsBouquetContent,
+    Editor: LittleThingsBouquetEditor,
+    View: LittleThingsBouquetView,
+    fullWidthEditor: true,
+    hasDemo: true,
+  },
   "my-red-flags": {
     id: "my-red-flags",
-    displayName: "My Red Flags (That I'm Working On)",
+    displayName: "My Red Flags (I'm Healing)",
     description:
       "A notebook of the habits you're actually working on, one chapter each — the flag, where it comes from, what you're doing about it, and a small win. Not an apology. A plant grows as they read.",
     isPaid: false,

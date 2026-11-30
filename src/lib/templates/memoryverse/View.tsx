@@ -8,6 +8,7 @@ import type { MemoryverseContent, Chapter } from "./schema";
 import { MEMORYVERSE_FALLBACKS } from "./schema";
 import { MV, MV_BODY, MV_DISPLAY, MV_SLATE } from "./theme";
 import { ChapterRenderer, HiddenGate, FilmGrain, ProjectorVignette, DustBeam, Slide } from "./chapters";
+import { safeHref } from "@/lib/safeLink";
 
 const display: CSSProperties = { fontFamily: MV_DISPLAY };
 const body: CSSProperties = { fontFamily: MV_BODY };
@@ -314,8 +315,13 @@ function FinalPage({ content, onReplay }: { content: MemoryverseContent; onRepla
               {line2}
             </p>
             <div className="flex flex-wrap items-center justify-center gap-4">
+              {/* Only when it leads somewhere real — a "#" button that does
+                  nothing is worse than no button. Replay is always there. */}
+              {safeHref(content.closingHref) && (
               <motion.a
-                href={content.closingHref || "#"}
+                href={safeHref(content.closingHref)!}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="cursor-pointer rounded-full px-8 py-4 text-[13.5px] tracking-[0.14em] uppercase"
                 style={{ ...slate, background: MV.lamp, color: MV.void, textDecoration: "none" }}
                 whileHover={{ scale: 1.04, boxShadow: `0 0 34px -6px ${MV.lamp}` }}
@@ -323,6 +329,7 @@ function FinalPage({ content, onReplay }: { content: MemoryverseContent; onRepla
               >
                 {cta}
               </motion.a>
+              )}
               <button
                 type="button"
                 onClick={onReplay}
