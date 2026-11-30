@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { Wordmark } from "./Wordmark";
-import { WaitlistPanel } from "./WaitlistPanel";
-import { TEMPLATE_CATALOG } from "@/lib/templateCatalog";
+import { TEMPLATE_CATALOG, featuredFirst } from "@/lib/templateCatalog";
 import styles from "./chrome.module.css";
 
 /**
@@ -15,19 +14,13 @@ import styles from "./chrome.module.css";
  * way to make a small product feel dishonest, and it is already the reason the
  * landing page spent months claiming "two ready now".
  */
-export function SiteFooter({ waitlist = true }: { waitlist?: boolean }) {
-  const live = TEMPLATE_CATALOG.filter((t) => t.status === "available");
+export function SiteFooter() {
+  const live = featuredFirst(TEMPLATE_CATALOG.filter((t) => t.status === "available"));
   const year = 2026;
 
   return (
     <>
-      {waitlist && (
-        <div style={{ padding: "0 28px" }}>
-          <WaitlistPanel />
-        </div>
-      )}
-
-      <footer className={styles.footer} style={waitlist ? { paddingTop: 110 } : undefined}>
+      <footer className={styles.footer}>
         <span aria-hidden className={styles.tornEdge} />
 
         <div className={styles.footerGrid}>

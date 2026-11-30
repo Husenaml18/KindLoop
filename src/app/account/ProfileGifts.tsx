@@ -23,9 +23,12 @@ export interface ProfileGift {
 export function ProfileGifts({
   gifts,
   deleteAction,
+  showLocked = false,
 }: {
   gifts: ProfileGift[];
   deleteAction: (formData: FormData) => Promise<void>;
+  /** Only when some template has a price — with everything free, nothing can be locked. */
+  showLocked?: boolean;
 }) {
   const [tab, setTab] = useState<"all" | "ready" | "locked">("all");
 
@@ -33,9 +36,9 @@ export function ProfileGifts({
     () => [
       { id: "all" as const, label: "All", count: gifts.length },
       { id: "ready" as const, label: "Ready to send", count: gifts.filter((g) => !g.locked).length },
-      { id: "locked" as const, label: "Locked", count: gifts.filter((g) => g.locked).length },
+      ...(showLocked ? [{ id: "locked" as const, label: "Locked", count: gifts.filter((g) => g.locked).length }] : []),
     ],
-    [gifts]
+    [gifts, showLocked]
   );
 
   const shown = gifts.filter((g) => (tab === "all" ? true : tab === "locked" ? g.locked : !g.locked));

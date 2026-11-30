@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { TEMPLATE_CATALOG } from "@/lib/templateCatalog";
+import { TEMPLATE_CATALOG, featuredFirst } from "@/lib/templateCatalog";
 import { templateImage } from "@/lib/templateImages";
 import styles from "./auth.module.css";
 
@@ -28,8 +28,8 @@ export function AuthShowcase() {
   const reduced = useReducedMotion();
   /* Only finished experiences, and only ones with their own artwork — a stock
      photograph in this frame would be advertising something we didn't draw. */
-  const slides = TEMPLATE_CATALOG.filter(
-    (t) => t.status === "available" && templateImage(t.id)
+  const slides = featuredFirst(
+    TEMPLATE_CATALOG.filter((t) => t.status === "available" && templateImage(t.id))
   );
 
   const [i, setI] = useState(0);

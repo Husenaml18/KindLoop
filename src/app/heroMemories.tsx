@@ -38,7 +38,7 @@ export interface HeroMemory {
 const HERO_MEMORY_SEEDS: Omit<HeroMemory, "href" | "available">[] = [
   {
     id: "memoryverse",
-    name: "Memoryverse",
+    name: "Main Character Slideshow",
     blurb: "A timeline they scroll from the very beginning.",
     kind: "polaroid",
     photoIndex: 0,
@@ -51,7 +51,7 @@ const HERO_MEMORY_SEEDS: Omit<HeroMemory, "href" | "available">[] = [
   },
   {
     id: "love-letter",
-    name: "Love Letter",
+    name: "Love Letter, No Cap",
     blurb: "One long letter, set like a page from a book.",
     kind: "letter",
     photoIndex: 1,
@@ -64,7 +64,7 @@ const HERO_MEMORY_SEEDS: Omit<HeroMemory, "href" | "available">[] = [
   },
   {
     id: "digital-scrapbook",
-    name: "Digital Scrapbook",
+    name: "Scrapbook Era",
     blurb: "Pages you lay out yourself, and they actually flip.",
     kind: "scrapbook",
     photoIndex: 2,
@@ -103,7 +103,7 @@ const HERO_MEMORY_SEEDS: Omit<HeroMemory, "href" | "available">[] = [
   },
   {
     id: "countdown-gift",
-    name: "Countdown Gift",
+    name: "Countdown Szn",
     blurb: "Unwraps a little each day, down to the day that matters.",
     kind: "countdown",
     photoIndex: 5,

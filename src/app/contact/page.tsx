@@ -128,7 +128,7 @@ export default async function ContactPage() {
         </PageContainer>
       </main>
 
-      <SiteFooter waitlist={false} />
+      <SiteFooter />
     </div>
   );
 }

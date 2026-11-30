@@ -17,6 +17,7 @@ import {
 } from "./theme";
 import type { BirthdayCardContent } from "./schema";
 import { BirthdayCardView } from "./View";
+import { LinkHint } from "@/lib/templates/shared/LinkHint";
 
 /**
  * Interactive Birthday Card — the workbench.
@@ -292,6 +293,7 @@ export function BirthdayCardEditor({
                 <Field label="Link">
                   <input className={field} style={fieldStyle} value={value.ctaHref} maxLength={600}
                     placeholder="https://…" onChange={(e) => patch({ ctaHref: e.target.value })} />
+                  <LinkHint value={value.ctaHref} />
                 </Field>
               </div>
             </div>

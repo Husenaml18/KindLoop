@@ -68,10 +68,6 @@ export default function PrivacyPage() {
             "Uploaded files themselves, kept so the gift can be shown to whoever opens the link.",
           ]}
         />
-        <P>
-          If you join the waitlist, we hold that address and which page you were on
-          when you asked — and nothing else.
-        </P>
       </Section>
 
       <Section n="03" title="What we do not store">

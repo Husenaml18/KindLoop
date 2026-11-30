@@ -3,7 +3,6 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { fraunces, spaceGrotesk, ibmPlexMono, gochiHand } from "../fonts";
-import { FountainPenCursor } from "../FountainPenCursor";
 import { cssStyle } from "@/lib/uiStyle";
 import { TemplateArt } from "@/app/TemplateArt";
 import {
@@ -12,8 +11,7 @@ import {
   uniqueOccasions,
   uniqueRecipients,
   type CatalogTemplate,
-  type CategoryId,
-} from "@/lib/templateCatalog";
+  type CategoryId, featuredFirst } from "@/lib/templateCatalog";
 import { Dropdown } from "./Dropdown";
 import styles from "../landing.module.css";
 import theme from "../theme.module.css";
@@ -99,14 +97,15 @@ const STATUS_RANK: Record<CatalogTemplate["status"], number> = {
 
 /**
  * Experiences whose artwork is a 3:2 banner rather than the square everything
- * else uses. They get a frame that matches, because cover-fitting 1.5 into 1.25
- * crops the sides — which on both of these means losing the title off the left
- * edge of their own picture.
+ * else uses. Cover-fitting 1.5 into the 5:4 frame would crop the title off the
+ * left edge, so these are letterboxed over a blur of themselves instead — the
+ * frame stays the same height as every other card in the row.
  */
-const WIDE_ART = new Set(["personalized-website", "my-red-flags", "mini-world", "birthday-card"]);
+const WIDE_ART = new Set(["my-red-flags", "birthday-card"]);
 
-/** The one card that also takes two columns. See `.wideCard`. */
-const HERO_ID = "mini-world";
+/** The one card that also takes two columns (see `.wideCard`). None while
+    Mini World is held back. */
+const HERO_ID: string | null = null;
 
 const CATEGORY_BY_ID = new Map(CATEGORIES.map((c) => [c.id, c]));
 const CATEGORY_ORDER = new Map(CATEGORIES.map((c, i) => [c.id, i]));
@@ -170,7 +169,8 @@ function ExperienceCard({
             given its own 3:2 so it is framed rather than cropped. */}
       <div
         style={cssStyle(
-          `position:relative;aspect-ratio:${wide ? "3 / 2" : "5 / 4"};overflow:hidden`
+          /* One frame shape for every card, so images in a row line up. */
+          "position:relative;aspect-ratio:5 / 4;overflow:hidden"
         )}
       >
         <TemplateArt
@@ -179,7 +179,8 @@ function ExperienceCard({
           photos={photos}
           photoIndex={photoIndex}
           dim={!live}
-          wide={wide}
+          wide={hero}
+          letterbox={wide}
         />
         {!live && <div aria-hidden style={cssStyle("position:absolute;inset:0;background:rgba(23,18,14,.42)")} />}
         {/* the grid is mixed, so each card names its own collection */}
@@ -360,9 +361,10 @@ export function TemplatesGallery({
           STATUS_RANK[a.status] - STATUS_RANK[b.status]
       );
     }
-    // featured: ready-to-use first, then a genuine mix across collections
+    // featured: ready-to-use first — led by FEATURED_ORDER — then a genuine
+    // mix across collections
     const bands = ([0, 1, 2] as const).map((rank) =>
-      interleaveByCategory(filtered.filter((t) => STATUS_RANK[t.status] === rank))
+      featuredFirst(interleaveByCategory(filtered.filter((t) => STATUS_RANK[t.status] === rank)))
     );
     return bands.flat();
   }, [query, sort, category, occasion, recipient, availability]);
@@ -395,7 +397,6 @@ export function TemplatesGallery({
         fontFamily: "var(--font-space-grotesk), system-ui, sans-serif",
       }}
     >
-      <FountainPenCursor />
 
       <SiteHeader account={accountMenu} signedIn={signedIn} />
 

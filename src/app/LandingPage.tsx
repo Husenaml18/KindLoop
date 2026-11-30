@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import { fraunces, spaceGrotesk, ibmPlexMono, gochiHand } from "./fonts";
-import { FountainPenCursor } from "./FountainPenCursor";
 import { cssStyle, photoStyle } from "@/lib/uiStyle";
 import { TEMPLATE_CATALOG } from "@/lib/templateCatalog";
 import { HeroStage, AssembledMemories, useEnvelopeSequence } from "./HeroStory";
@@ -297,7 +296,7 @@ const RELATIONSHIPS = [
 const TESTIMONIALS = [
   { quote: "I sent it at midnight and she called me at 12:04 just to breathe at me.", who: "Arjun — Memoryverse, for his girlfriend" },
   { quote: "My mum doesn't understand apps. She understood this in four seconds.", who: "Lena — Scrapbook, for her mother's 60th" },
-  { quote: "Five dollars and a Sunday afternoon. Best gift I've given anyone.", who: "Tomás — Scrapbook, for a colleague leaving" },
+  { quote: "One Sunday afternoon. Best gift I've given anyone.", who: "Tomás — Scrapbook, for a colleague leaving" },
 ];
 
 const OCCASIONS = [
@@ -341,7 +340,7 @@ export default function LandingPage({
 
   return (
     <div
-      className={`${theme.themeRoot} ${styles.penCursor} ${fraunces.variable} ${spaceGrotesk.variable} ${ibmPlexMono.variable} ${gochiHand.variable}`}
+      className={`${theme.themeRoot} ${fraunces.variable} ${spaceGrotesk.variable} ${ibmPlexMono.variable} ${gochiHand.variable}`}
       style={{
         position: "relative",
         /* `clip`, not `hidden`: `overflow-x: hidden` turns this into a scroll
@@ -361,7 +360,6 @@ export default function LandingPage({
         fontFamily: "var(--font-space-grotesk), system-ui, sans-serif",
       }}
     >
-      <FountainPenCursor />
       <div style={GRAIN_STYLE} />
       <div style={VIGNETTE_STYLE} />
       <div
@@ -385,12 +383,12 @@ export default function LandingPage({
         <div style={cssStyle("position:relative;max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:52px;align-items:center")}>
           <div>
             <div data-reveal="1" style={cssStyle("font-family:var(--font-gochi),cursive;font-size:20px;color:var(--rust);display:flex;align-items:center;gap:8px")}>
-              {"More than a gift"} <span>♡</span>
+              {"not your average gift"} <span>♡</span>
             </div>
             <h1 data-reveal="1" style={cssStyle("margin:14px 0 0;font-family:var(--font-fraunces),serif;font-weight:500;font-size:clamp(42px,5.2vw,78px);line-height:1.03;letter-spacing:-.018em;color:var(--cream);text-wrap:balance")}>
-              {"Turn moments into something they'll "}
+              {"Send something that actually "}
               <span style={cssStyle("position:relative;display:inline-block;color:var(--rust)")}>
-                {"keep forever"}
+                {"hits different"}
                 <svg
                   aria-hidden
                   viewBox="0 0 220 14"
@@ -410,7 +408,7 @@ export default function LandingPage({
               .
             </h1>
             <p data-reveal="1" style={cssStyle("margin:24px 0 0;max-width:440px;font-size:17px;line-height:1.7;color:var(--cream-muted);text-wrap:pretty")}>
-              {"Create beautiful, personal digital gifts — letters, memories, photo stories and more. They open in any browser. No app. Just a link."}
+              {"Love letters, photo booths, bouquets full of tiny inside jokes — made by you, opened with one link. No app, no sign-up for them, no cap."}
             </p>
             <div data-reveal="1" style={cssStyle("margin-top:32px;display:flex;flex-wrap:wrap;gap:14px")}>
               <StampButton href="/templates" variant="brass">{"Create a memory  ✦"}</StampButton>
@@ -434,9 +432,9 @@ export default function LandingPage({
               ))}
             </div>
             <div data-reveal="1" style={cssStyle("margin-top:34px;font-family:var(--font-gochi),cursive;font-size:21px;line-height:1.4;color:var(--khaki)")}>
-              {"For the people"}
+              {"For your favourite people"}
               <br />
-              {"who matter most  ♡"}
+              {"(you know who you are)  ♡"}
             </div>
           </div>
 
@@ -870,7 +868,7 @@ export default function LandingPage({
             {"Someone you love is one thoughtful gift away."}
           </h2>
           <p style={cssStyle("margin:20px auto 0;max-width:520px;font-size:17.5px;line-height:1.65;color:var(--cream-muted)")}>
-            {"Start with the free timeline. If it grows into something bigger, the scrapbook is five dollars, once."}
+            {"Every experience is free. Pick one, make it yours, and send the link tonight."}
           </p>
           <div style={cssStyle("margin-top:32px;display:flex;flex-wrap:wrap;gap:14px;justify-content:center")}>
             <StampButton href="/templates" variant="brass">{"Create your first memory"}</StampButton>

@@ -28,11 +28,6 @@ export interface Category {
 }
 
 export const CATEGORIES: Category[] = [
-  /* First two on purpose. The gallery deals one card per category in turn, so a
-     collection of one lands each of these at the top of the grid — which is right,
-     because they are the only two experiences that contain the others. */
-  { id: "flagship", emoji: "🌎", label: "The flagship", blurb: "The whole catalogue, as a place you can walk around." },
-  { id: "whole-story", emoji: "✦", label: "The whole story", blurb: "Everything at once, on a site of its own." },
   { id: "love", emoji: "❤️", label: "Love", blurb: "For the person you'd choose again." },
   { id: "celebrations", emoji: "🎉", label: "Celebrations", blurb: "For the days worth making noise about." },
   { id: "family", emoji: "👨‍👩‍👧", label: "Family", blurb: "For the people who were there first." },
@@ -66,50 +61,14 @@ export interface CatalogTemplate {
 }
 
 export const TEMPLATE_CATALOG: CatalogTemplate[] = [
-  /* -------------------------- the flagship -------------------------- */
-  {
-    id: "mini-world",
-    name: "Mini World",
-    emoji: "🌎",
-    category: "flagship",
-    theme: "A place, not a page",
-    inspiration: "A model village under glass, with the lights left on",
-    interaction: "You don't scroll it, you walk it \u2014 every building opens a different experience, and one place on the map is hidden",
-    blurb:
-      "A tiny handcrafted world built for one person. Every building holds one of the other experiences, small versions of you live in it, and something is waiting at the edge of the map.",
-    occasions: ["Anniversary", "Proposal", "Big birthday", "Long distance"],
-    recipients: ["Partner", "Family", "Best friend"],
-    estimate: "~60 min",
-    status: "available",
-    price: "$25 once",
-    href: "/create/mini-world",
-    demo: true,
-  },
-
-  /* ------------------------ the whole story ------------------------ */
-  {
-    id: "personalized-website",
-    name: "Personalized Website",
-    emoji: "✦",
-    category: "whole-story",
-    theme: "Everything, in order",
-    inspiration: "The website someone builds by hand for one person, and nobody else ever sees",
-    interaction: "Every other experience here, arranged into one scrolling site with its own address",
-    blurb:
-      "Not one gift but as many as the story needs. Pick the pieces, put them in order, write the opening and the last page \u2014 they get a site of their own.",
-    occasions: ["Anniversary", "Proposal", "Big birthday", "Graduation"],
-    recipients: ["Partner", "Family", "Best friend"],
-    estimate: "~45 min",
-    status: "available",
-    price: "$15 once",
-    href: "/create/personalized-website",
-    demo: true,
-  },
+  /* Mini World and Personalized Website are held back for launch. Their code
+     still lives under src/lib/templates/; restoring them means re-adding their
+     entries here, in registry.ts and in demos.ts. */
 
   /* ------------------------- celebrations ------------------------- */
   {
     id: "birthday-card",
-    name: "Interactive Birthday Card",
+    name: "Birthday Card That Slaps",
     emoji: "🎂",
     category: "celebrations",
     theme: "A card that opens",
@@ -129,7 +88,7 @@ export const TEMPLATE_CATALOG: CatalogTemplate[] = [
   /* ---------------------------- love ---------------------------- */
   {
     id: "memoryverse",
-    name: "Memoryverse",
+    name: "Main Character Slideshow",
     emoji: "📸",
     category: "love",
     theme: "Story journey",
@@ -146,7 +105,7 @@ export const TEMPLATE_CATALOG: CatalogTemplate[] = [
   },
   {
     id: "win-you-back",
-    name: "Operation: Win You Back",
+    name: "My Bad, Fr",
     emoji: "🫶",
     category: "love",
     theme: "Making it right",
@@ -164,7 +123,7 @@ export const TEMPLATE_CATALOG: CatalogTemplate[] = [
   },
   {
     id: "love-letter",
-    name: "Love Letter",
+    name: "Love Letter, No Cap",
     emoji: "💌",
     category: "love",
     theme: "Heartfelt expression",
@@ -181,7 +140,7 @@ export const TEMPLATE_CATALOG: CatalogTemplate[] = [
   },
   {
     id: "open-when",
-    name: "Open When",
+    name: "Open When You're In Your Feels",
     emoji: "✉️",
     category: "love",
     theme: "Emotional support",
@@ -264,7 +223,7 @@ export const TEMPLATE_CATALOG: CatalogTemplate[] = [
   },
   {
     id: "surprise-reveal-box",
-    name: "Surprise Reveal Box",
+    name: "The Unboxing Moment",
     emoji: "🎁",
     category: "celebrations",
     theme: "Mystery",
@@ -276,13 +235,13 @@ export const TEMPLATE_CATALOG: CatalogTemplate[] = [
     recipients: ["Friend", "Partner", "Family"],
     estimate: "~20 min",
     status: "available",
-    price: "$5 once",
+    price: "Free",
     href: "/create/surprise-reveal-box",
     demo: true,
   },
   {
     id: "countdown-gift",
-    name: "Countdown Gift",
+    name: "Countdown Szn",
     emoji: "⏱️",
     category: "celebrations",
     theme: "Anticipation",
@@ -333,7 +292,7 @@ export const TEMPLATE_CATALOG: CatalogTemplate[] = [
   /* --------------------------- family --------------------------- */
   {
     id: "mothers-day-letter",
-    name: "Mother's Day Letter",
+    name: "Mom, You Ate",
     emoji: "💝",
     category: "family",
     theme: "Gratitude",
@@ -361,22 +320,6 @@ export const TEMPLATE_CATALOG: CatalogTemplate[] = [
     occasions: ["Baby shower", "Birthday"],
     recipients: ["Parents", "Family"],
     estimate: "~30 min",
-    status: "soon",
-    price: null,
-    href: "#",
-  },
-  {
-    id: "flowers",
-    name: "Flowers",
-    emoji: "💐",
-    category: "family",
-    theme: "Comfort and care",
-    inspiration: "A bouquet left on the doorstep",
-    interaction: "Tap each stem to read the note tucked into it",
-    blurb: "A bouquet where every flower has something different to say.",
-    occasions: ["Sympathy", "Just because", "Get well"],
-    recipients: ["Family", "Friend", "Partner"],
-    estimate: "~10 min",
     status: "soon",
     price: null,
     href: "#",
@@ -557,7 +500,7 @@ export const TEMPLATE_CATALOG: CatalogTemplate[] = [
   /* -------------------------- keepsakes ------------------------- */
   {
     id: "digital-scrapbook",
-    name: "Digital Scrapbook",
+    name: "Scrapbook Era",
     emoji: "📖",
     category: "keepsakes",
     theme: "Handmade memories",
@@ -568,8 +511,46 @@ export const TEMPLATE_CATALOG: CatalogTemplate[] = [
     recipients: ["Parent", "Friend", "Colleague"],
     estimate: "~40 min",
     status: "available",
-    price: "$5 once",
+    price: "Free",
     href: "/create/digital-scrapbook",
+    demo: true,
+  },
+
+  {
+    id: "little-photobooth",
+    name: "Photo Dump Booth",
+    emoji: "📷",
+    category: "keepsakes",
+    theme: "A strip to keep",
+    inspiration: "A coin-op photobooth at the end of the pier, and the strip you fight over afterwards",
+    interaction: "They step into the booth, the camera counts down and flashes, and each photograph develops on its own before the strip is handed over",
+    blurb:
+      "Four or five photographs, developed one at a time in a little vintage booth — then printed as a strip they can download and keep.",
+    occasions: ["Anniversary", "Birthday", "Just because", "Long distance"],
+    recipients: ["Best friend", "Partner", "Family"],
+    estimate: "~15 min",
+    status: "available",
+    price: "Free",
+    href: "/create/little-photobooth",
+    demo: true,
+  },
+
+  {
+    id: "little-things-bouquet",
+    name: "Lowkey Obsessed Bouquet",
+    emoji: "💐",
+    category: "keepsakes",
+    theme: "Everything that reminds you of them",
+    inspiration: "A hand-tied bouquet from the corner florist — if the florist also sold tiny teddy bears, toy cars and strawberries",
+    interaction: "Tap each little thing to discover the message hidden inside",
+    blurb:
+      "Not just flowers. A little collection of everything that reminds you of them. Create a bouquet filled with flowers, tiny keepsakes and handwritten notes.",
+    occasions: ["Just because", "Birthday", "Anniversary", "Thank you"],
+    recipients: ["Best friend", "Partner", "Family", "Anyone"],
+    estimate: "~15 min",
+    status: "available",
+    price: "Free",
+    href: "/create/little-things-bouquet",
     demo: true,
   },
 
@@ -608,7 +589,7 @@ export const TEMPLATE_CATALOG: CatalogTemplate[] = [
   },
   {
     id: "memory-puzzle",
-    name: "Memory Puzzle",
+    name: "Core Memory Puzzle",
     emoji: "🧩",
     category: "keepsakes",
     theme: "Earn the reveal",
@@ -620,13 +601,13 @@ export const TEMPLATE_CATALOG: CatalogTemplate[] = [
     recipients: ["Friend", "Partner", "Child", "Family"],
     estimate: "~20 min",
     status: "available",
-    price: "$5 once",
+    price: "Free",
     href: "/create/memory-puzzle",
     demo: true,
   },
   {
     id: "treasure-hunt",
-    name: "Treasure Hunt",
+    name: "Side Quest",
     emoji: "🗝️",
     category: "adventures",
     theme: "The chase",
@@ -638,7 +619,7 @@ export const TEMPLATE_CATALOG: CatalogTemplate[] = [
     recipients: ["Partner", "Friend", "Child", "Family"],
     estimate: "~30 min",
     status: "available",
-    price: "$5 once",
+    price: "Free",
     href: "/create/treasure-hunt",
     demo: true,
   },
@@ -678,7 +659,7 @@ export const TEMPLATE_CATALOG: CatalogTemplate[] = [
   },
   {
     id: "my-red-flags",
-    name: "My Red Flags (That I'm Working On)",
+    name: "My Red Flags (I'm Healing)",
     emoji: "🚩",
     category: "love",
     theme: "Owning it, cheerfully",
@@ -743,6 +724,29 @@ export const TEMPLATE_CATALOG: CatalogTemplate[] = [
     href: "#",
   },
 ];
+
+/**
+ * The experiences we lead with, in this order. Everywhere a list of experiences
+ * is shown — the gallery's default sort, the demo room, the footer, the sign-in
+ * showcase — these come first; everything else follows in its usual order.
+ */
+export const FEATURED_ORDER = [
+  "little-photobooth",
+  "treasure-hunt",
+  "birthday-card",
+  "memory-puzzle",
+  "countdown-gift",
+] as const;
+
+/** Featured experiences first (in `FEATURED_ORDER`), then the rest unchanged. */
+export function featuredFirst<T extends { id: string }>(list: T[]): T[] {
+  const rank = (id: string) => {
+    const i = (FEATURED_ORDER as readonly string[]).indexOf(id);
+    return i === -1 ? FEATURED_ORDER.length : i;
+  };
+  /* Array#sort is stable, so the non-featured keep their relative order. */
+  return [...list].sort((a, b) => rank(a.id) - rank(b.id));
+}
 
 export function uniqueOccasions(): string[] {
   return Array.from(new Set(TEMPLATE_CATALOG.flatMap((t) => t.occasions))).sort();

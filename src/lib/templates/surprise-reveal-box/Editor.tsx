@@ -31,6 +31,7 @@ import {
 } from "./schema";
 import { SCHEMES, SCHEME_IDS, STICKER_IDS, STICKER_LABELS } from "./theme";
 import { SurpriseBoxView } from "./View";
+import { LinkHint } from "@/lib/templates/shared/LinkHint";
 
 /* The workbench is the wrapping table: paper offcuts, ribbon ends, scissors just
    out of frame. Bright, like the experience it makes. */
@@ -583,6 +584,7 @@ export function SurpriseBoxEditor({
                   <label className="block">
                     <span className="mb-1.5 block" style={label}>Link to it</span>
                     <input type="url" value={current.reward.linkUrl} onChange={(e) => patchReward(current.id, { linkUrl: e.target.value })} placeholder="https://open.spotify.com/…" className={field} style={fieldStyle} />
+                    <LinkHint value={current.reward.linkUrl} />
                   </label>
                 )}
 

@@ -7,7 +7,7 @@ import { SiteFooter } from "@/app/SiteFooter";
 import { prisma } from "@/lib/prisma";
 import { requireUser } from "@/lib/session";
 import { initialsFor } from "@/lib/initials";
-import { getTemplate } from "@/lib/templates/registry";
+import { getTemplate, HAS_PAID_TEMPLATES } from "@/lib/templates/registry";
 import { deleteAccount, deleteGift } from "./actions";
 import { DangerZone } from "./DangerZone";
 import { ProfileGifts, type ProfileGift } from "./ProfileGifts";
@@ -43,7 +43,7 @@ export default async function AccountPage(props: PageProps<"/account">) {
     slug: g.slug,
     template: g.template,
     name: getTemplate(g.template)?.displayName ?? g.template,
-    locked: g.isPaid && !g.unlocked,
+    locked: Boolean(getTemplate(g.template)?.isPaid) && !g.unlocked,
     updated: writtenDate(g.updatedAt),
   }));
 
@@ -285,12 +285,12 @@ export default async function AccountPage(props: PageProps<"/account">) {
               </Link>
             </div>
 
-            <ProfileGifts gifts={rows} deleteAction={deleteGift} />
+            <ProfileGifts gifts={rows} deleteAction={deleteGift} showLocked={HAS_PAID_TEMPLATES} />
           </div>
         </div>
       </PageContainer>
 
-      <SiteFooter waitlist={false} />
+      <SiteFooter />
     </div>
   );
 }

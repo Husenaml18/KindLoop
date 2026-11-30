@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { TEMPLATE_CATALOG } from "@/lib/templateCatalog";
+import { TEMPLATE_CATALOG, featuredFirst } from "@/lib/templateCatalog";
 import styles from "./chipTable.module.css";
 
 /**
@@ -37,7 +37,7 @@ export function ChipTable() {
   const [arrangement, setArrangement] = useState(0);
   const [moved, setMoved] = useState(false);
 
-  const live = TEMPLATE_CATALOG.filter((t) => t.status === "available");
+  const live = featuredFirst(TEMPLATE_CATALOG.filter((t) => t.status === "available"));
 
   return (
     <div className={styles.table}>

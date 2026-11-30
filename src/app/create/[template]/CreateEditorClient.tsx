@@ -8,6 +8,8 @@ import theme from "@/app/theme.module.css";
 import { uploadFile } from "@/lib/clientUpload";
 import { savePersonalization, type SaveResult } from "./actions";
 import { Breadcrumbs } from "@/app/Breadcrumbs";
+import { fieldLabel } from "@/lib/fitToSchema";
+import { ShareLinkEditor } from "./ShareLinkEditor";
 
 export function CreateEditorClient({
   templateId,
@@ -38,11 +40,10 @@ export function CreateEditorClient({
   const [checkoutLoading, setCheckoutLoading] = useState(false);
   const [uploadError, setUploadError] = useState<string | null>(null);
   const [owed, setOwed] = useState<SaveResult["owed"]>([]);
+  const [saveNote, setSaveNote] = useState<{ tone: "warn" | "error"; text: string } | null>(null);
 
   const Editor = def.Editor;
   const View = def.View;
-  /* A website gets a website's URL. Everything else keeps /g. */
-  const giftUrl = templateId === "personalized-website" ? `/website/${slug}` : `/g/${slug}`;
 
   /**
    * Uploads go to /api/upload, not through a Server Action — actions cap the
@@ -63,13 +64,29 @@ export function CreateEditorClient({
 
   function handleSave() {
     setSaved(false);
+    setSaveNote(null);
     startTransition(async () => {
-      /* The save reports what is still owed rather than refusing — the draft is
-         theirs either way, and it is the share link that is gated. */
-      const result = await savePersonalization(giftId, content);
-      setOwed(result.owed);
-      setSaved(true);
-      router.refresh();
+      /* Caught here, never thrown: an error escaping a transition replaces the
+         whole editor with the error page, and with it everything unsaved. */
+      try {
+        const result = await savePersonalization(giftId, content);
+        setOwed(result.owed);
+        if (result.trimmed.length > 0) {
+          setContent(result.content);
+          const names = [...new Set(result.trimmed.map(fieldLabel))].slice(0, 4).join(", ");
+          setSaveNote({
+            tone: "warn",
+            text: `Saved — a few fields were longer than they can be and were shortened to fit (${names}). Have a quick read before you send it.`,
+          });
+        }
+        setSaved(true);
+        router.refresh();
+      } catch {
+        setSaveNote({
+          tone: "error",
+          text: "That didn't save — check your connection and try again. Nothing you've written here has been lost.",
+        });
+      }
     });
   }
 
@@ -182,12 +199,26 @@ export function CreateEditorClient({
             >
               {isPending ? "Saving..." : "Save"}
             </button>
-            {saved && (
+            {saved && !saveNote && (
               <span className="text-xs" style={{ color: "#4a6b3a" }}>
                 Saved
               </span>
             )}
           </div>
+
+          {saveNote && (
+            <p
+              role={saveNote.tone === "error" ? "alert" : "status"}
+              className="m-0 rounded-xl p-3.5 text-sm"
+              style={
+                saveNote.tone === "error"
+                  ? { background: "#f7e3da", border: "1px solid rgba(138,58,30,.34)", color: "#8a3a1e" }
+                  : { background: "var(--khaki-pale)", border: "1px solid rgba(181,80,46,.3)", color: "var(--ink)" }
+              }
+            >
+              {saveNote.text}
+            </p>
+          )}
 
           {isPaid && !unlocked && (
             <div
@@ -247,32 +278,7 @@ export function CreateEditorClient({
             </div>
           )}
 
-          <div
-            className="rounded-xl p-4 text-sm"
-            style={{ background: "var(--paper)", border: "1px solid rgba(43,32,19,.12)" }}
-          >
-            <p
-              className="m-0"
-              style={{
-                fontFamily: "var(--font-ibm-plex-mono), monospace",
-                fontSize: 9.5,
-                letterSpacing: ".16em",
-                textTransform: "uppercase",
-                color: "var(--label-on-paper)",
-              }}
-            >
-              Share link
-            </p>
-            <a
-              href={giftUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-1.5 inline-block font-medium underline"
-              style={{ color: "var(--ink)" }}
-            >
-              {giftUrl}
-            </a>
-          </div>
+          <ShareLinkEditor giftId={giftId} slug={slug} />
         </div>
 
         {!def.fullWidthEditor && (

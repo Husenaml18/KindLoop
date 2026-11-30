@@ -10,8 +10,8 @@ import { mothersDayLetterDemo } from "./mothers-day-letter/demo";
 import { winYouBackDemo } from "./win-you-back/demo";
 import { redFlagsDemo } from "./red-flags/demo";
 import { birthdayCardDemo } from "./birthday-card/demo";
-import { personalizedWebsiteDemo } from "./personalized-website/demo";
-import { miniWorldDemo } from "./mini-world/demo";
+import { littlePhotoboothDemo } from "./little-photobooth/demo";
+import { littleThingsBouquetDemo } from "./little-things-bouquet/demo";
 
 /**
  * Sample content for the public walkthroughs at /demo/<id>. Kept untyped at the
@@ -31,10 +31,8 @@ export const TEMPLATE_DEMOS: Record<string, unknown> = {
   "win-you-back": winYouBackDemo,
   "my-red-flags": redFlagsDemo,
   "birthday-card": birthdayCardDemo,
-  /* Composed from the entries above rather than from samples of its own — see
-     its `demo.ts` for why. */
-  "personalized-website": personalizedWebsiteDemo,
-  "mini-world": miniWorldDemo,
+  "little-photobooth": littlePhotoboothDemo,
+  "little-things-bouquet": littleThingsBouquetDemo,
 };
 
 export function hasDemoContent(id: string): boolean {
