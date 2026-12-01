@@ -32,11 +32,14 @@ import { CUTS, DIFFICULTIES, MATERIALS, MONO_FONT, SURFACES, type Surface } from
  * picture rather than a separately cropped image. That's what makes the seams
  * disappear when the last one goes in.
  */
-function pieceBackground(imageUrl: string, piece: Piece, size: number) {
+function pieceBackground(imageUrl: string, piece: Piece, size: number, overhang = 0) {
+
+  const span = 1 + overhang * 2;
+  const denom = Math.max(0.0001, size - span);
   return {
     backgroundImage: `url(${imageUrl})`,
-    backgroundSize: `${size * 100}% ${size * 100}%`,
-    backgroundPosition: `${(piece.col / Math.max(1, size - 1)) * 100}% ${(piece.row / Math.max(1, size - 1)) * 100}%`,
+    backgroundSize: `${(size / span) * 100}% ${(size / span) * 100}%`,
+    backgroundPosition: `${((piece.col - overhang) / denom) * 100}% ${((piece.row - overhang) / denom) * 100}%`,
   };
 }
 
@@ -169,7 +172,7 @@ function PieceView({
             <div
               className="absolute inset-0"
               style={{
-                ...pieceBackground(content.imageUrl, piece, size),
+                ...pieceBackground(content.imageUrl, piece, size, overhang),
                 filter: piece.placed ? `saturate(${warmth.toFixed(2)}) brightness(${(0.76 + warmth * 0.24).toFixed(2)})` : "none",
                 transition: "filter 900ms ease-out",
               }}
