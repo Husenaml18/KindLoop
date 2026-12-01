@@ -126,18 +126,29 @@ export function Strip({
         const visible = i < shown;
         return (
           <div key={photo?.id ?? `slot-${i}`}>
-            <motion.div
-              initial={false}
-              animate={{ opacity: visible ? 1 : 0, y: visible || reduced ? 0 : -6 }}
-              transition={{ duration: reduced ? 0.15 : 0.55, ease: [0.2, 0.7, 0.2, 1] }}
-              style={{ ...place(box, W, H), boxShadow: `0 0 0 1px ${style.frame}` }}
+            {/* The frame is always there — unexposed paper — and the picture
+                develops up out of it, the way a booth print does. */}
+            <div
+              className="overflow-hidden"
+              style={{ ...place(box, W, H), boxShadow: `0 0 0 1px ${style.frame}`, background: photo ? "linear-gradient(160deg, #e9e3d6, #cfc6b6)" : undefined }}
             >
               {photo ? (
-                <FinishedPhoto photo={photo} finish={finish} alt={photo.caption || `Photograph ${i + 1}`} />
+                <motion.div
+                  className="absolute inset-0"
+                  initial={false}
+                  animate={
+                    visible
+                      ? { opacity: 1, filter: "brightness(1) contrast(1) blur(0px)" }
+                      : { opacity: 0, filter: "brightness(1.8) contrast(0.5) blur(2px)" }
+                  }
+                  transition={{ duration: reduced ? 0.15 : 1.6, ease: [0.4, 0, 0.3, 1] }}
+                >
+                  <FinishedPhoto photo={photo} finish={finish} alt={photo.caption || `Photograph ${i + 1}`} />
+                </motion.div>
               ) : (
                 <EmptyFrame n={i + 1} style={style} width={W} />
               )}
-            </motion.div>
+            </div>
             {box.caption && photo?.caption.trim() && (
               <motion.p
                 initial={false}
