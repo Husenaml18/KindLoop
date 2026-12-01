@@ -2,13 +2,11 @@
 
 import { motion } from "framer-motion";
 import { GRAIN } from "@/lib/engines/scene/ambient";
-import { FinishedPhoto } from "./parts";
-import type { BoothPhoto } from "./schema";
-import { BOOTH, HAND, MONO, SERIF, type Finish, type StripStyle } from "./theme";
+import { BOOTH, MONO, SERIF } from "./theme";
 
 /**
- * The booth itself — the facade outside, the camera inside, and the print that
- * comes out of the slot. Pure drawing: the sequence lives in View.
+ * The booth itself — the facade outside and the camera inside. Pure drawing:
+ * the sequence lives in View, and the strip prints in View's StripStage.
  */
 
 /* ------------------------------------------------------------------ */
@@ -200,105 +198,6 @@ export function Camera({ flashing, live }: { flashing: boolean; live: boolean })
         >
           LOOK HERE
         </span>
-      </div>
-    </div>
-  );
-}
-
-/* ------------------------------------------------------------------ */
-/* The print, coming out of the slot and developing                    */
-/* ------------------------------------------------------------------ */
-
-/**
- * One photograph, printed and developing. Mounted fresh per photo (keyed by id),
- * so each one has its own moment. `developed` snaps the chemistry to the end —
- * that is what tapping does.
- */
-export function DevelopingPrint({
-  photo,
-  index,
-  finish,
-  paper,
-  aspect,
-  developed,
-  reduced,
-}: {
-  photo: BoothPhoto;
-  index: number;
-  finish: Finish;
-  paper: StripStyle;
-  aspect: number;
-  developed: boolean;
-  reduced: boolean;
-}) {
-  const develop = reduced || developed;
-  return (
-    /* Sized from the screen's height as well as its width, so on a phone the
-       print, its caption and the button under it all fit without scrolling. */
-    <div
-      className="relative mx-auto"
-      style={{
-        width:
-          aspect >= 1
-            ? "min(320px, 80vw, max(200px, calc(100dvh - 430px)))"
-            : "min(250px, 64vw, max(160px, calc((100dvh - 430px) * .72)))",
-      }}
-    >
-      {/* the slot it comes out of */}
-      <span aria-hidden className="absolute inset-x-[-6%] top-[-6px] z-10 rounded-full" style={{ height: 7, background: "#0d0a09", boxShadow: "0 2px 0 rgba(255,255,255,.05)" }} />
-      <div className="overflow-hidden pt-[2px]">
-        <motion.div
-          initial={reduced ? { y: 0, opacity: 0 } : { y: "-102%" }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ duration: reduced ? 0.25 : 1.05, ease: [0.3, 0.6, 0.2, 1] }}
-          className="relative"
-          style={{
-            padding: "6% 6% 0",
-            background: `linear-gradient(170deg, ${paper.paper}, ${paper.paperEdge})`,
-            boxShadow: "0 22px 40px -16px rgba(0,0,0,.75)",
-          }}
-        >
-          <div className="relative w-full overflow-hidden" style={{ aspectRatio: `${aspect}`, boxShadow: `0 0 0 1px ${paper.frame}` }}>
-            {develop ? (
-              /* Developed — or tapped to finish. Swapping the element is what
-                 makes a tap interrupt the chemistry immediately. */
-              <FinishedPhoto photo={photo} finish={finish} alt={photo.caption || `Photograph ${index + 1}`} />
-            ) : (
-              <>
-                <motion.div
-                  className="absolute inset-0"
-                  initial={{ filter: "brightness(1.9) contrast(0.45) blur(3px)" }}
-                  animate={{ filter: "brightness(1) contrast(1) blur(0px)" }}
-                  transition={{ duration: 2.6, ease: "easeOut", delay: 0.6 }}
-                >
-                  <FinishedPhoto photo={photo} finish={finish} alt={photo.caption || `Photograph ${index + 1}`} />
-                </motion.div>
-                {/* the unexposed sheet, fading as the image comes up */}
-                <motion.span
-                  aria-hidden
-                  className="absolute inset-0"
-                  style={{ background: "linear-gradient(160deg, #e9e3d6, #cfc6b6)" }}
-                  initial={{ opacity: 0.94 }}
-                  animate={{ opacity: 0 }}
-                  transition={{ duration: 2.4, ease: [0.4, 0, 0.6, 1], delay: 0.7 }}
-                />
-              </>
-            )}
-          </div>
-          <div className="flex items-center justify-center" style={{ minHeight: "clamp(34px, 9vw, 46px)", padding: "2% 0 3%" }}>
-            {photo.caption.trim() ? (
-              <motion.p
-                className="m-0 text-center"
-                initial={reduced ? false : { opacity: 0 }}
-                animate={{ opacity: develop ? 1 : 0 }}
-                transition={{ duration: 0.5, delay: develop ? 0.1 : 0 }}
-                style={{ fontFamily: HAND, fontSize: "clamp(19px, 5.4vw, 26px)", lineHeight: 1.1, color: paper.inkSoft, overflowWrap: "anywhere" }}
-              >
-                {photo.caption}
-              </motion.p>
-            ) : null}
-          </div>
-        </motion.div>
       </div>
     </div>
   );
