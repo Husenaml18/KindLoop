@@ -197,10 +197,16 @@ function ExperienceCard({
       </div>
 
       <div style={cssStyle("display:flex;flex-direction:column;gap:9px;padding:15px 16px 17px;flex:1")}>
-        <div style={cssStyle("display:flex;align-items:center;gap:8px")}>
-          <span style={cssStyle("font-size:19px")}>{template.emoji}</span>
-          <span style={cssStyle("font-family:var(--font-fraunces),serif;font-size:19px;color:var(--ink)")}>
-            {template.name}
+        <div style={cssStyle("display:flex;align-items:flex-start;gap:8px")}>
+          <span style={cssStyle("font-size:19px;line-height:1.3")}>{template.emoji}</span>
+          <span style={cssStyle("display:flex;flex-direction:column;gap:3px")}>
+            <span style={cssStyle("font-family:var(--font-fraunces),serif;font-size:19px;line-height:1.25;color:var(--ink)")}>
+              {template.name}
+            </span>
+            {/* what it plainly is — the playful name alone doesn't say */}
+            {template.plainName && template.plainName !== template.name && (
+              <span style={cssStyle("font-family:var(--font-ibm-plex-mono),monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-muted)")}>{template.plainName}</span>
+            )}
           </span>
         </div>
 
@@ -232,7 +238,9 @@ function ExperienceCard({
             }`
           )}
         >
-          {live ? template.price : STATUS_LABEL[template.status]}
+          {/* Everything is free, so the tag says it's ready rather than "Free";
+              a template with a price shows that price instead. */}
+          {live ? (template.price === "Free" ? STATUS_LABEL.available : template.price) : STATUS_LABEL[template.status]}
         </span>
 
         <p style={cssStyle("margin:0;font-size:13.5px;line-height:1.55;color:var(--ink-muted)")}>{template.blurb}</p>

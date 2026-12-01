@@ -39,6 +39,7 @@ export default async function DemoIndexPage() {
   const stops: DemoStop[] = live.map((t) => ({
     id: t.id,
     name: t.name,
+    plainName: t.plainName,
     blurb: t.blurb,
     /* The one thing this experience does that none of the others do — the reason
        to open this demo rather than a different one. */

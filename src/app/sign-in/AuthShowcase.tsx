@@ -109,7 +109,7 @@ export function AuthShowcase() {
             <div className={styles.captionMeta}>
               <span className={styles.metaItem}>
                 <Dot />
-                {slide.price ?? "Free"}
+                {!slide.price || slide.price === "Free" ? "Available now" : slide.price}
               </span>
               <span className={styles.metaItem}>{slide.estimate} to make</span>
               {slide.demo && (

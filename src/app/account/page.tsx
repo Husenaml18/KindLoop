@@ -8,6 +8,7 @@ import { prisma } from "@/lib/prisma";
 import { requireUser } from "@/lib/session";
 import { initialsFor } from "@/lib/initials";
 import { getTemplate, HAS_PAID_TEMPLATES } from "@/lib/templates/registry";
+import { plainNameFor } from "@/lib/templateCatalog";
 import { deleteAccount, deleteGift } from "./actions";
 import { DangerZone } from "./DangerZone";
 import { ProfileGifts, type ProfileGift } from "./ProfileGifts";
@@ -43,6 +44,7 @@ export default async function AccountPage(props: PageProps<"/account">) {
     slug: g.slug,
     template: g.template,
     name: getTemplate(g.template)?.displayName ?? g.template,
+    plainName: plainNameFor(g.template),
     locked: Boolean(getTemplate(g.template)?.isPaid) && !g.unlocked,
     updated: writtenDate(g.updatedAt),
   }));

@@ -106,6 +106,11 @@ export async function uploadFile(giftId: string, file: File): Promise<string> {
   const res = await fetch("/api/upload", { method: "POST", body });
 
   if (!res.ok) {
+    /* Vercel turns away request bodies over ~4.5 MB before our code runs, with
+       a plain-text reply — so name the real reason instead of a generic one. */
+    if (res.status === 413) {
+      throw new Error("That file is too large to send. Try a smaller photo, or a shorter clip.");
+    }
     let message = "Couldn't upload that file.";
     try {
       const data = (await res.json()) as { error?: string };

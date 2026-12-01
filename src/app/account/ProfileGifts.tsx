@@ -10,6 +10,8 @@ export interface ProfileGift {
   slug: string;
   template: string;
   name: string;
+  /** What it plainly is, under the playful name. */
+  plainName?: string;
   locked: boolean;
   updated: string;
 }
@@ -133,6 +135,14 @@ export function ProfileGifts({
                   <p className="m-0" style={{ fontFamily: "var(--font-fraunces), serif", fontSize: 17.5, color: "var(--ink)" }}>
                     {g.name}
                   </p>
+                  {g.plainName && g.plainName !== g.name && (
+                    <p
+                      className="m-0 mt-0.5"
+                      style={{ fontFamily: "var(--font-ibm-plex-mono), monospace", fontSize: 9.5, letterSpacing: ".14em", textTransform: "uppercase", color: "var(--ink-muted)" }}
+                    >
+                      {g.plainName}
+                    </p>
+                  )}
                   <p
                     className="m-0 mt-0.5"
                     style={{

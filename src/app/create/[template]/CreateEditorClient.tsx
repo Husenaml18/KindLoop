@@ -10,6 +10,7 @@ import { savePersonalization, type SaveResult } from "./actions";
 import { Breadcrumbs } from "@/app/Breadcrumbs";
 import { fieldLabel } from "@/lib/fitToSchema";
 import { ShareLinkEditor } from "./ShareLinkEditor";
+import { plainNameFor } from "@/lib/templateCatalog";
 
 export function CreateEditorClient({
   templateId,
@@ -42,6 +43,7 @@ export function CreateEditorClient({
   const [owed, setOwed] = useState<SaveResult["owed"]>([]);
   const [saveNote, setSaveNote] = useState<{ tone: "warn" | "error"; text: string } | null>(null);
 
+  const plainName = plainNameFor(templateId);
   const Editor = def.Editor;
   const View = def.View;
 
@@ -161,6 +163,14 @@ export function CreateEditorClient({
             >
               {def.displayName}
             </h1>
+            {plainName && plainName !== def.displayName && (
+              <p
+                className="m-0 mt-1.5"
+                style={{ fontFamily: "var(--font-ibm-plex-mono), monospace", fontSize: 10.5, letterSpacing: ".14em", textTransform: "uppercase", color: "var(--ink-muted)" }}
+              >
+                {plainName}
+              </p>
+            )}
             <p className="m-0 mt-2 max-w-xl" style={{ fontSize: 14, lineHeight: 1.6, color: "var(--ink-muted)" }}>
               {def.description}
             </p>
