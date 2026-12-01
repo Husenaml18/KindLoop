@@ -28,6 +28,8 @@ import styles from "./demoRoom.module.css";
 export interface DemoStop {
   id: string;
   name: string;
+  /** What it plainly is, under the playful name. */
+  plainName?: string;
   blurb: string;
   interaction: string;
   href: string;
@@ -199,6 +201,14 @@ export function DemoRoom({
               <div>
                 <span className={styles.stopNo}>{String(i + 1).padStart(2, "0")}</span>
                 <h3 className={styles.stopName}>{s.name}</h3>
+                {s.plainName && s.plainName !== s.name && (
+                  <p
+                    className="m-0"
+                    style={{ marginTop: 4, fontFamily: "var(--font-ibm-plex-mono), monospace", fontSize: 10.5, letterSpacing: ".14em", textTransform: "uppercase", opacity: 0.75 }}
+                  >
+                    {s.plainName}
+                  </p>
+                )}
                 <p className={styles.stopBlurb}>{s.blurb}</p>
                 <p className={styles.stopBlurb} style={{ opacity: 0.72, fontSize: 13 }}>
                   {s.interaction}

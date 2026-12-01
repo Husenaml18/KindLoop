@@ -1,6 +1,17 @@
 import { prisma } from "@/lib/prisma";
 import { requireUser } from "@/lib/session";
 import { MAX_UPLOAD_BYTES, UploadError, saveUploadedFile } from "@/lib/uploads";
+import { StorageConfigError, storageStatus } from "@/lib/storage";
+
+/**
+ * A health check for the site owner: open /api/upload in a browser to see
+ * whether uploads can work here. "not-configured" on the live site means the
+ * Vercel Blob store isn't connected. Reveals nothing secret.
+ */
+export async function GET() {
+  const storage = storageStatus();
+  return Response.json({ uploads: storage === "not-configured" ? "not-configured" : "ready", storage });
+}
 
 /**
  * Uploads go through a route handler rather than a Server Action.
@@ -55,6 +66,14 @@ export async function POST(request: Request) {
   } catch (error) {
     if (error instanceof UploadError) {
       return Response.json({ error: error.message }, { status: 415 });
+    }
+    if (error instanceof StorageConfigError) {
+      /* The detail is for the logs; the person uploading can't fix this. */
+      console.error("upload storage is not set up:", error.message);
+      return Response.json(
+        { error: "Photo uploads aren't working on the site right now — it's on our side, not yours. Please try again later." },
+        { status: 503 }
+      );
     }
     console.error("upload failed", error);
     return Response.json({ error: "Couldn't save that file. Try again." }, { status: 500 });

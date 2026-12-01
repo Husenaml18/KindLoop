@@ -40,7 +40,11 @@ export const CATEGORIES: Category[] = [
 
 export interface CatalogTemplate {
   id: string;
+  /** The display name — playful on purpose. */
   name: string;
+  /** What it plainly is, shown small under `name` so nobody has to read a
+      paragraph to find out. */
+  plainName?: string;
   emoji: string;
   category: CategoryId;
   /** The feeling this is for. */
@@ -69,6 +73,7 @@ export const TEMPLATE_CATALOG: CatalogTemplate[] = [
   {
     id: "birthday-card",
     name: "Birthday Card That Slaps",
+    plainName: "Interactive Birthday Card",
     emoji: "🎂",
     category: "celebrations",
     theme: "A card that opens",
@@ -89,6 +94,7 @@ export const TEMPLATE_CATALOG: CatalogTemplate[] = [
   {
     id: "memoryverse",
     name: "Main Character Slideshow",
+    plainName: "Memory Slideshow",
     emoji: "📸",
     category: "love",
     theme: "Story journey",
@@ -106,6 +112,7 @@ export const TEMPLATE_CATALOG: CatalogTemplate[] = [
   {
     id: "win-you-back",
     name: "My Bad, Fr",
+    plainName: "Apology Letter",
     emoji: "🫶",
     category: "love",
     theme: "Making it right",
@@ -124,6 +131,7 @@ export const TEMPLATE_CATALOG: CatalogTemplate[] = [
   {
     id: "love-letter",
     name: "Love Letter, No Cap",
+    plainName: "Love Letter",
     emoji: "💌",
     category: "love",
     theme: "Heartfelt expression",
@@ -141,6 +149,7 @@ export const TEMPLATE_CATALOG: CatalogTemplate[] = [
   {
     id: "open-when",
     name: "Open When You're In Your Feels",
+    plainName: "Open When Letters",
     emoji: "✉️",
     category: "love",
     theme: "Emotional support",
@@ -224,6 +233,7 @@ export const TEMPLATE_CATALOG: CatalogTemplate[] = [
   {
     id: "surprise-reveal-box",
     name: "The Unboxing Moment",
+    plainName: "Surprise Reveal Box",
     emoji: "🎁",
     category: "celebrations",
     theme: "Mystery",
@@ -242,6 +252,7 @@ export const TEMPLATE_CATALOG: CatalogTemplate[] = [
   {
     id: "countdown-gift",
     name: "Countdown Szn",
+    plainName: "Countdown Gift",
     emoji: "⏱️",
     category: "celebrations",
     theme: "Anticipation",
@@ -293,6 +304,7 @@ export const TEMPLATE_CATALOG: CatalogTemplate[] = [
   {
     id: "mothers-day-letter",
     name: "Mom, You Ate",
+    plainName: "Mother's Day Letter",
     emoji: "💝",
     category: "family",
     theme: "Gratitude",
@@ -501,6 +513,7 @@ export const TEMPLATE_CATALOG: CatalogTemplate[] = [
   {
     id: "digital-scrapbook",
     name: "Scrapbook Era",
+    plainName: "Digital Scrapbook",
     emoji: "📖",
     category: "keepsakes",
     theme: "Handmade memories",
@@ -519,6 +532,7 @@ export const TEMPLATE_CATALOG: CatalogTemplate[] = [
   {
     id: "little-photobooth",
     name: "Photo Dump Booth",
+    plainName: "The Little Photobooth",
     emoji: "📷",
     category: "keepsakes",
     theme: "A strip to keep",
@@ -538,6 +552,7 @@ export const TEMPLATE_CATALOG: CatalogTemplate[] = [
   {
     id: "little-things-bouquet",
     name: "Lowkey Obsessed Bouquet",
+    plainName: "The Little Things Bouquet",
     emoji: "💐",
     category: "keepsakes",
     theme: "Everything that reminds you of them",
@@ -590,6 +605,7 @@ export const TEMPLATE_CATALOG: CatalogTemplate[] = [
   {
     id: "memory-puzzle",
     name: "Core Memory Puzzle",
+    plainName: "Memory Puzzle",
     emoji: "🧩",
     category: "keepsakes",
     theme: "Earn the reveal",
@@ -608,6 +624,7 @@ export const TEMPLATE_CATALOG: CatalogTemplate[] = [
   {
     id: "treasure-hunt",
     name: "Side Quest",
+    plainName: "Treasure Hunt",
     emoji: "🗝️",
     category: "adventures",
     theme: "The chase",
@@ -660,6 +677,7 @@ export const TEMPLATE_CATALOG: CatalogTemplate[] = [
   {
     id: "my-red-flags",
     name: "My Red Flags (I'm Healing)",
+    plainName: "Red Flags Notebook",
     emoji: "🚩",
     category: "love",
     theme: "Owning it, cheerfully",
@@ -746,6 +764,11 @@ export function featuredFirst<T extends { id: string }>(list: T[]): T[] {
   };
   /* Array#sort is stable, so the non-featured keep their relative order. */
   return [...list].sort((a, b) => rank(a.id) - rank(b.id));
+}
+
+/** The plain name for an experience, if it has one. */
+export function plainNameFor(id: string): string | undefined {
+  return TEMPLATE_CATALOG.find((t) => t.id === id)?.plainName;
 }
 
 export function uniqueOccasions(): string[] {

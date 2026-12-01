@@ -30,6 +30,22 @@ export const UPLOADS_ROOT = path.join(process.cwd(), "uploads");
 /** True when remote storage is configured. */
 export const isRemoteStorage = Boolean(process.env.BLOB_READ_WRITE_TOKEN);
 
+/**
+ * On Vercel (or any serverless host) the disk fallback cannot work — the
+ * filesystem is read-only — so missing blob storage there is a setup problem,
+ * not something to attempt and fail at obscurely.
+ */
+const onServerlessHost = Boolean(process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME);
+
+/** Storage is missing or misconfigured — the site owner has to fix it, not the person uploading. */
+export class StorageConfigError extends Error {}
+
+/** For the health check at GET /api/upload. Says nothing secret. */
+export function storageStatus(): "blob" | "disk" | "not-configured" {
+  if (isRemoteStorage) return "blob";
+  return onServerlessHost ? "not-configured" : "disk";
+}
+
 export interface StoredFile {
   /** What goes into the gift's content and eventually into an `<img>`. */
   url: string;
@@ -50,14 +66,30 @@ export async function putFile(
     /* Imported lazily so a local install with no blob token never loads the SDK
        and never needs the env var to exist. */
     const { put } = await import("@vercel/blob");
-    const { url } = await put(`gifts/${giftId}/${filename}`, file, {
-      access: "public",
-      /* The filename is already a nanoid, so a second random suffix would only
-         make the URL longer and the file harder to find when debugging. */
-      addRandomSuffix: false,
-      contentType: file.type,
-    });
-    return { url };
+    try {
+      const { url } = await put(`gifts/${giftId}/${filename}`, file, {
+        access: "public",
+        /* The filename is already a nanoid, so a second random suffix would only
+           make the URL longer and the file harder to find when debugging. */
+        addRandomSuffix: false,
+        contentType: file.type,
+      });
+      return { url };
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      /* A private store refuses public writes — and gift photos have to be public,
+         because recipients open them without an account. */
+      if (/private|access|forbidden|unauthori[sz]ed|token/i.test(message)) {
+        throw new StorageConfigError(`Vercel Blob refused the upload: ${message}`);
+      }
+      throw error;
+    }
+  }
+
+  if (onServerlessHost) {
+    throw new StorageConfigError(
+      "BLOB_READ_WRITE_TOKEN is not set, and this host's filesystem is read-only. Connect a public Vercel Blob store to the project."
+    );
   }
 
   const dir = path.join(UPLOADS_ROOT, giftId);
